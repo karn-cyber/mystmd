@@ -21,6 +21,10 @@ export type MystXRef = {
   kind: string;
   data: string;
   url: string;
+  /** Page title, or heading/caption text of the target */
+  title?: string;
+  /** Enumerator of the page or target, for example "1" for "Figure 1" */
+  enumerator?: string;
   implicit?: boolean;
 };
 

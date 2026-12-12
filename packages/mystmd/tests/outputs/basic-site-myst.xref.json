@@ -1,12 +1,13 @@
 {
   "version": "1",
   "references": [
-    { "kind": "page", "data": "/content/index.json", "url": "/" },
+    { "kind": "page", "data": "/content/index.json", "url": "/", "title": "Basic Test" },
     {
       "identifier": "lorem-ipsum",
       "kind": "heading",
       "data": "/content/index.json",
       "url": "/",
+      "title": "Lorem Ipsum",
       "implicit": true
     }
   ]

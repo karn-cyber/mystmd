@@ -5,6 +5,7 @@ import chalk from 'chalk';
 import { Inventory, Domains } from 'intersphinx';
 import { writeFileToFolder, tic, hashAndCopyStaticFile } from 'myst-cli-utils';
 import { RuleId, toText, plural, slugToUrl } from 'myst-common';
+import type { GenericParent } from 'myst-common';
 import type { SiteConfig, SiteProject } from 'myst-config';
 import type { Node } from 'myst-spec';
 import { SourceFileKind } from 'myst-spec-ext';
@@ -118,8 +119,9 @@ function getReferenceTitleAsText(targetNode: Node): string | undefined {
   if (targetNode.type === 'heading') {
     return toText(targetNode);
   }
-  const caption = select('caption > paragraph', targetNode);
-  if (caption) return toText(caption);
+  const caption = select('caption > paragraph', targetNode) as GenericParent | null;
+  // Skip the "Figure 1:" prefix that enumeration adds to the caption
+  if (caption) return toText(caption.children.filter((node) => node.type !== 'captionNumber'));
 }
 
 /**
@@ -134,11 +136,11 @@ export async function writeMystXRefJson(session: ISession, states: ReferenceStat
       return !!state.url && !!state.dataUrl;
     })
     .map((state) => {
-      const { url, dataUrl } = state;
+      const { url, dataUrl, title, enumerator } = state;
       const data = `/content${dataUrl}`;
-      const pageRef = { kind: 'page', data, url };
+      const pageRef = { kind: 'page', data, url, title, enumerator };
       const pageIdRefs = state.identifiers.map((identifier) => {
-        return { identifier, kind: 'page', data, url };
+        return { identifier, kind: 'page', data, url, title, enumerator };
       });
       const targetRefs = Object.values(state.targets).map((target) => {
         const { identifier, html_id } = target.node ?? {};
@@ -148,6 +150,8 @@ export async function writeMystXRefJson(session: ISession, states: ReferenceStat
           kind: target.kind,
           data,
           url,
+          title: getReferenceTitleAsText(target.node),
+          enumerator: (target.node as any).enumerator,
           implicit: (target.node as any).implicit,
         };
       });

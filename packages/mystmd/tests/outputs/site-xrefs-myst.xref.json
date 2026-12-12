@@ -1,12 +1,13 @@
 {
   "version": "1",
   "references": [
-    { "kind": "page", "data": "/content/index.json", "url": "/" },
+    { "kind": "page", "data": "/content/index.json", "url": "/", "title": "XRef Content" },
     {
       "identifier": "from-this-project",
       "kind": "heading",
       "data": "/content/index.json",
       "url": "/",
+      "title": "From this project",
       "implicit": true
     },
     {
@@ -14,60 +15,76 @@
       "kind": "heading",
       "data": "/content/index.json",
       "url": "/",
+      "title": "From external project",
       "implicit": true
     },
-    { "kind": "page", "data": "/content/targets.json", "url": "/targets" },
+    { "kind": "page", "data": "/content/targets.json", "url": "/targets", "title": "Targets" },
     {
       "identifier": "page-title-label",
       "kind": "page",
       "data": "/content/targets.json",
-      "url": "/targets"
+      "url": "/targets",
+      "title": "Targets"
     },
     {
       "identifier": "page-fm-label",
       "kind": "page",
       "data": "/content/targets.json",
-      "url": "/targets"
+      "url": "/targets",
+      "title": "Targets"
     },
     {
       "identifier": "implicit-heading",
       "kind": "heading",
       "data": "/content/targets.json",
       "url": "/targets",
+      "title": "Implicit Heading",
       "implicit": true
     },
     {
       "identifier": "explicit-heading",
       "kind": "heading",
       "data": "/content/targets.json",
-      "url": "/targets"
+      "url": "/targets",
+      "title": "Here’s lorem ipsum again"
     },
     {
       "identifier": "my-figure",
       "kind": "heading",
       "data": "/content/targets.json",
       "url": "/targets",
+      "title": "My figure",
       "implicit": true
     },
     {
       "identifier": "my-fig",
       "kind": "figure",
       "data": "/content/targets.json",
-      "url": "/targets"
+      "url": "/targets",
+      "title": "This is a graph",
+      "enumerator": "1"
     },
     {
       "identifier": "section-with-xref",
       "kind": "heading",
       "data": "/content/targets.json",
-      "url": "/targets"
+      "url": "/targets",
+      "title": "Local xref"
     },
     {
       "identifier": "my-code-block",
       "kind": "heading",
       "data": "/content/targets.json",
       "url": "/targets",
+      "title": "My code block",
       "implicit": true
     },
-    { "identifier": "my-code", "kind": "code", "data": "/content/targets.json", "url": "/targets" }
+    {
+      "identifier": "my-code",
+      "kind": "code",
+      "data": "/content/targets.json",
+      "url": "/targets",
+      "enumerator": "1"
+    }
   ]
 }
