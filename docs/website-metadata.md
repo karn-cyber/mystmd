@@ -116,6 +116,16 @@ references
     : The location of the HTML page; the URL is relative from the location of where the `myst.xref.json` is served from.
     : For constructing specific links to HTML pages, use `<url>#<html_id || identifier>`.
 
+: title
+
+    : The page title for `page` references, or the heading or caption text for other targets.
+    : This is only included if the reference has a title.
+
+: enumerator
+
+    : The number of the reference, for example, `1` for "Figure 1". Combine it with `kind` to build a label.
+    : This is only included if the reference is numbered.
+
 : implicit
 
     : A boolean indicating that the reference is implicit to a page. This is common for headings, where the page information must be included.
